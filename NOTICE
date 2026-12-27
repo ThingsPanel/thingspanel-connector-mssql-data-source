@@ -1,0 +1,1 @@
+ThingsPanel SQL Server TDS connector candidate. Runtime adapted from ThingsPanel Connector Kit and phase1 SQL source. Apache-2.0 proposal for project-owned code. Microsoft go-mssqldb v1.9.5 BSD-3-Clause license separately included; all dependencies retain own terms. Maintainer must verify SDK and all distributed dependencies/licenses before publishing.

@@ -1,25 +1,12 @@
-# Verification record — SQL data source
+# Verified locally 2026-12-27
 
-Date: 2026-12-27 UTC; Linux amd64, Go 1.25.5; SDK v1.1.0.
+Go 1.25.5/Linux amd64. `go mod tidy` completed with standard Go checksum verification; `go test -p 1 -count=1 -v ./...` PASS 6/6; `go build -p 1 -buildvcs=false .` exit 0 (binary outside repo).
 
-- `go test -p 1 -count=1 -v ./...`: PASS (5 tests). PostgreSQL SQL construction and database/sql mock row mapping/transaction, duplicate/injection rejection, MySQL SELECT construction + both native driver unopened connection configurations, SDK health/form, binding reconciliation.
-- `go build -buildvcs=false -p 1 -o /tmp/tp-growth-sql-data-source .`: PASS. VCS stamping disabled only because outer development workspace is not valid Git worktree.
-- Actual compiled binary local GET /health returned plugin identity and GET /api/v1/form/config returned schema: PASS.
-- Not covered: running actual PostgreSQL/MySQL, TLS handshakes to vendor DBs, runtime telemetry into ThingsPanel, Docker build/signed install/UI. No production claim. The local SQL fixture is database/sql mock; `fixtures.sql` is provided for subsequent isolated database acceptance.
+- TestSelectAndRead verifies exact generated SQL Server SELECT TOP query, mock result mapping and injection rejection.
+- TestConfig verifies TLS options, read intent and the native registered driver configuration.
+- TestDuplicate verifies duplicate asset IDs rejected.
+- TestNativeTDSPrelogin accepts a local synthetic TCP connection and checks actual driver's initial TDS packet type (PRELOGIN 0x12). The local server deliberately stops before login/SQL execution; this is protocol initiation, not a full TDS server simulation.
+- TestSDKHealthAndForm checks SDK health and forms and no write commands.
+- TestBindingLifecycle checks managed service binding lifecycle.
 
-Test output:
-```text
-=== RUN   TestSelectAndReadOnlyQuery
---- PASS: TestSelectAndReadOnlyQuery (0.00s)
-=== RUN   TestDuplicateFailure
---- PASS: TestDuplicateFailure (0.00s)
-=== RUN   TestMySQLSelectAndOpenConfig
---- PASS: TestMySQLSelectAndOpenConfig (0.00s)
-=== RUN   TestSDKHealthAndForm
---- PASS: TestSDKHealthAndForm (0.01s)
-=== RUN   TestBindingLifecycle
---- PASS: TestBindingLifecycle (0.03s)
-PASS
-ok  	github.com/ThingsPanel/thingspanel-connector-kit/connectors/sql-data-source	0.078s
-build-PASS
-```
+No actual SQL Server, TLS/authentication handshake, live SELECT, target MQTT/UI, signed installation or Docker image tested. Not ODBC; host lacks ODBC development headers and installed vendor drivers. Dedicated approved SQL read-only account and selected view remain necessary. Native dependency go-mssqldb BSD-3-Clause license included separately; SDK and other dependency license review pending.

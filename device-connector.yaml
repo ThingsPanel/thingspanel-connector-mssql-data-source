@@ -1,15 +1,15 @@
 apiVersion: device-connector/v1alpha1
 kind: DeviceConnectorManifest
 metadata:
-  name: sql-data-source
-  displayName: "PostgreSQL / MySQL"
-  connectorKey: sql-data-source
+  name: mssql-data-source
+  displayName: "SQL Server TDS"
+  connectorKey: mssql-data-source
   version: "0.1.0"
 spec:
-  image: thingspanel/sql-data-source-connector:0.1.0-arm64
+  image: thingspanel/mssql-data-source-connector:0.1.0-arm64
   httpPort: 9001
   healthCheckPath: /health
-  mqttTopicPrefix: "plugin/sql-data-source/"
+  mqttTopicPrefix: "plugin/mssql-data-source/"
   deviceTypeSupport: direct
   httpCallbacksEnabled: true
   additionalInfo:

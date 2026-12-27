@@ -152,7 +152,7 @@ func clone(m map[string]any) map[string]any {
 	return out
 }
 func deviceNumber(source, id string) string {
-	digest := sha256.Sum256([]byte(marshal([]string{"sql-data-source", source, id})))
+	digest := sha256.Sum256([]byte(marshal([]string{"mssql-data-source", source, id})))
 	return fmt.Sprintf("tp-%x", digest[:14])
 }
 
@@ -222,7 +222,7 @@ func (h *handler) publishTelemetry(ctx context.Context) {
 		readings, err := Collect(call, cfg)
 		cancel()
 		if err != nil {
-			slog.Warn("collection failed", "driver", "sql-data-source", "count", len(ids))
+			slog.Warn("collection failed", "driver", "mssql-data-source", "count", len(ids))
 			continue
 		}
 		for _, deviceID := range ids {
@@ -274,7 +274,7 @@ func (h *handler) mqttClient(deviceID, token string) mqtt.Client {
 		client.Disconnect(250)
 		delete(h.clients, deviceID)
 	}
-	opts := mqtt.NewClientOptions().AddBroker(h.info.MQTTBroker).SetClientID("sql-data-source-" + deviceID).SetUsername(token).SetConnectTimeout(5 * time.Second).SetAutoReconnect(false)
+	opts := mqtt.NewClientOptions().AddBroker(h.info.MQTTBroker).SetClientID("mssql-data-source-" + deviceID).SetUsername(token).SetConnectTimeout(5 * time.Second).SetAutoReconnect(false)
 	if pass, ok := h.bound[deviceID]["_tp_password"].(string); ok && pass != "" {
 		opts.SetPassword(pass)
 	}

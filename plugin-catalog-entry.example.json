@@ -1,15 +1,15 @@
 {
-  "id": "sql-data-source",
+  "id": "mssql-data-source",
   "version": "0.1.0",
   "kind": "service",
-  "description": "Read-only PostgreSQL/MySQL table or view snapshot",
+  "description": "Read-only SQL Server table or view snapshot",
   "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "image_platform": "linux/arm64",
   "entrypoint": "/app",
   "args": [],
   "env": [
-    "CONNECTOR_SERVICE_IDENTIFIER=sql-data-source",
-    "CONNECTOR_INSTANCE_ID=sql-data-source-1",
+    "CONNECTOR_SERVICE_IDENTIFIER=mssql-data-source",
+    "CONNECTOR_INSTANCE_ID=mssql-data-source-1",
     "THINGSPANEL_BACKEND_URL=http://backend:9999",
     "TP_MQTT_BROKER=tcp://mosquitto:1883"
   ],
@@ -19,14 +19,14 @@
   },
   "platform": {
     "binding": "none",
-    "service_identifier": "sql-data-source",
+    "service_identifier": "mssql-data-source",
     "http_port": 9001,
     "service_plugin": {
-      "name": "PostgreSQL / MySQL",
+      "name": "SQL Server TDS",
       "service_type": 2,
-      "description": "Read-only PostgreSQL/MySQL table or view snapshot",
+      "description": "Read-only SQL Server table or view snapshot",
       "config": {
-        "sub_topic_prefix": "plugin/sql-data-source/",
+        "sub_topic_prefix": "plugin/mssql-data-source/",
         "http_address": "{alias}:{http_port}"
       }
     }
@@ -34,5 +34,5 @@
   "identity": {
     "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
   },
-  "display_name": "PostgreSQL / MySQL"
+  "display_name": "SQL Server TDS"
 }

@@ -24,7 +24,7 @@ func TestBindingLifecycle(t *testing.T) {
 		fmt.Fprintf(w, `{"data":%s}`, body)
 	}))
 	defer srv.Close()
-	info := sdk.ConnectorInfo{ServiceIdentifier: "sql-data-source", RuntimeToken: "local", BackendURL: srv.URL, MQTTBroker: ""}
+	info := sdk.ConnectorInfo{ServiceIdentifier: "mssql-data-source", RuntimeToken: "local", BackendURL: srv.URL, MQTTBroker: ""}
 	h := newHandler(info)
 	c := sdk.NewPlatformClient(info, nil)
 	ctx := context.Background()
